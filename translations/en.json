@@ -1,5 +1,7 @@
 {
-  "_meta": { "name": "English" },
+  "_meta": {
+    "name": "English"
+  },
   "screen": {
     "turns": "turns {n}",
     "would_turn": "would be {n}",
@@ -7,18 +9,28 @@
     "since_passing": "1 year since passing | {n} years since passing",
     "remembrance": "Day of remembrance",
     "today": "Today",
-    "nobody": "Add people in the editor"
+    "nobody": "Add people in the editor",
+    "more": "and 1 more | and {n} more",
+    "nothing_coming": "Nothing coming up",
+    "calendar_failed": "Calendar not reachable",
+    "all_day": "All day"
   },
   "app": {
     "name": "Birthdays",
     "summary": "Coming birthdays with the age people turn, and the years since loved ones passed away.",
     "tile_name": "Birthdays",
-    "tile_example": "Ralf turns 40 in 5 days",
+    "tile_example": "Coming birthdays and days of remembrance",
     "people": "People",
-    "people_hint": "One per line: name, birthday and, for someone who died, the day they died. Such as: Ralf, 05.12.1986 or Grandma, 02.03.1938, 30.11.2024. Year-month-day works too; leave out the year if you do not know it.",
+    "people_hint": "Optional, beside a calendar or instead of one. One per line: name, birthday and, for someone who died, the day they died. Such as: Ralf, 05.12.1986 or Grandma, 02.03.1938, 30.11.2024.",
     "departed_birthdays": "Birthdays of the departed",
     "departed_birthdays_hint": "Also show the birthday of someone who died, with the age they would have turned.",
     "remembrance": "Days of remembrance",
-    "remembrance_hint": "Show the day someone died, with the years since."
+    "remembrance_hint": "Show the day someone died, with the years since.",
+    "setting_popup": "Popup on the day",
+    "setting_popup_hint": "On a birthday or day of remembrance, a popup with who it is, once that day. Tap it or its X to close it.",
+    "setting_popup_hour": "Popup from",
+    "setting_popup_hour_hint": "The hour from which it shows, when the screen is awake (8 is 8 in the morning).",
+    "appointments": "Appointments in the popup",
+    "appointments_hint": "Optional: a calendar whose appointments of the day the popup shows too, with their times."
   }
 }

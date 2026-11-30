@@ -7,13 +7,50 @@ The tile lists the next days, soonest first: a name, what the day is, and when (
 the date further ahead). Birthdays have an amber dot, days of a person who died a purple one; a birthday today is in
 the screen's accent colour. On a small tile it shows the next day alone, as large as the tile allows.
 
+On the day itself a popup says who it is: "Today: Ralf, turns 40". It shows once that day, from 8 in the morning while
+the screen is awake, and goes with a tap or its X.
+
 ## Set up
 
 1. Add the plugin to a screen in Tessera. The screen builds once.
 2. In Layout, place the **Birthdays** tile from the library's Plugins group. A larger tile shows more days at once.
-3. In the inspector, add a line under **People** for each person: the name, the birthday and, for someone who died, the
-   day they died. For example `Ralf, 05.12.1986` or `Grandma, 02.03.1938, 30.11.2024`.
-4. Optional: switch off **Birthdays of the departed** or **Days of remembrance** if you do not want those shown.
+3. In the inspector, choose your birthday calendar of Home Assistant as the tile's entity (a Local Calendar, Google,
+   CalDAV, or one an integration makes).
+4. Optional: add people under **People** that are not in the calendar, one line each: the name, the birthday and, for
+   someone who died, the day they died. For example `Ralf, 05.12.1986` or `Grandma, 02.03.1938, 30.11.2024`.
+5. Optional: choose a calendar of appointments under **Appointments in the popup**; the popup then shows the day's
+   appointments too, with their times.
+6. Optional: switch off **Birthdays of the departed** or **Days of remembrance** if you do not want those shown (they
+   apply to the people typed in).
+
+## The calendar's titles
+
+The tile asks Home Assistant for the calendar's events of the coming year and reads their titles:
+
+| Title | On the tile |
+|---|---|
+| `Toni feiert den 40. Geburtstag` | Toni · turns 40 |
+| `Mutti ist heute vor 24 Jahren gestorben` | Mutti · 24 years since passing |
+| `Oma wäre heute 90 geworden` | Oma · would be 90 |
+| `Ralf turns 40` | Ralf · turns 40 |
+| `Geburtstag Ralf`, `Todestag Oma` | Ralf · Birthday, Oma · Day of remembrance |
+| anything else | the title whole, with a blue dot |
+
+Emoji in the titles are left out: the screen's fonts do not have them. The age comes from the title, so a calendar
+whose titles say it (as the Anniversaries and Birthdays integrations make them) shows it; one with only names shows
+"Birthday". The answer of Home Assistant holds about 25 events; the tile shows the first of them.
+
+## The popup
+
+Two settings, in the plugin's details on the screen's Plugins tab, on the screen's own settings page (Settings,
+Plugins, Birthdays) and in Home Assistant as entities of the screen:
+
+- **Popup on the day** (on by default): whether the popup shows at all.
+- **Popup from**: the hour from which it shows (8 is 8 in the morning). A screen that is asleep then shows it when it
+  wakes, so it never lights the room at night.
+
+The popup knows the calendar and people of a Birthdays tile once that tile's page has been on the glass since the
+screen started; on most screens that is right away. It asks the calendar for today's events when it shows. With several Birthdays tiles it shows everyone of them, each once.
 
 ## Writing the dates
 
@@ -24,7 +61,7 @@ the screen's accent colour. On a small tile it shows the next day alone, as larg
 
 ## Good to know
 
-- Up to 16 people per tile; put a second tile on the page for more.
+- Up to 16 people typed in per tile, and as many as the calendar has.
 - The tile counts on the screen's own clock and moves on at midnight.
-- It uses nothing outside the screen: no Home Assistant entity and no internet service. The names and dates stay in the
-  tile's settings.
+- It uses no internet service. The calendar's events come from Home Assistant through Tessera
+  (`calendar.get_events`); the people typed in stay in the tile's settings.

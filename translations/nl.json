@@ -1,5 +1,7 @@
 {
-  "_meta": { "name": "Nederlands" },
+  "_meta": {
+    "name": "Nederlands"
+  },
   "screen": {
     "turns": "wordt {n}",
     "would_turn": "zou {n} worden",
@@ -7,18 +9,28 @@
     "since_passing": "1 jaar overleden | {n} jaar overleden",
     "remembrance": "Sterfdag",
     "today": "Vandaag",
-    "nobody": "Voeg mensen toe in de editor"
+    "nobody": "Voeg mensen toe in de editor",
+    "more": "en nog 1 | en nog {n}",
+    "nothing_coming": "Niets in zicht",
+    "calendar_failed": "Agenda niet bereikbaar",
+    "all_day": "Hele dag"
   },
   "app": {
     "name": "Verjaardagen",
     "summary": "De komende verjaardagen met de leeftijd, en hoe lang dierbaren al overleden zijn.",
     "tile_name": "Verjaardagen",
-    "tile_example": "Ralf wordt 40, over 5 dagen",
+    "tile_example": "Komende verjaardagen en sterfdagen",
     "people": "Mensen",
-    "people_hint": "Eén per regel: naam, verjaardag en bij wie overleden is de sterfdag. Zoals: Ralf, 05.12.1986 of Oma, 02.03.1938, 30.11.2024. Jaar-maand-dag kan ook; laat het jaar weg als je het niet weet.",
+    "people_hint": "Optioneel, naast een agenda of in plaats ervan. Eén per regel: naam, verjaardag en bij wie overleden is de sterfdag. Zoals: Ralf, 05.12.1986 of Oma, 02.03.1938, 30.11.2024.",
     "departed_birthdays": "Verjaardagen van overledenen",
     "departed_birthdays_hint": "Ook de verjaardag van wie overleden is, met de leeftijd die die zou worden.",
     "remembrance": "Sterfdagen",
-    "remembrance_hint": "De sterfdag tonen, met de jaren sindsdien."
+    "remembrance_hint": "De sterfdag tonen, met de jaren sindsdien.",
+    "setting_popup": "Popup op de dag zelf",
+    "setting_popup_hint": "Op een verjaardag of sterfdag een popup met wie het is, één keer die dag. Tik erop of op de X om te sluiten.",
+    "setting_popup_hour": "Popup vanaf",
+    "setting_popup_hour_hint": "Het uur vanaf wanneer hij verschijnt, als het scherm wakker is (8 is 8 uur 's ochtends).",
+    "appointments": "Afspraken in de popup",
+    "appointments_hint": "Optioneel: een agenda waarvan de popup de afspraken van de dag ook toont, met de tijd."
   }
 }

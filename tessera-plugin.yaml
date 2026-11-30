@@ -1,9 +1,9 @@
 # The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
 # every name, label and hint below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md).
 id: birthdays
-version: 0.1.0
-# 0.12 for the list of people (an option with `multiple`).
-api: "0.12"
+version: 0.4.0
+# 0.12 for the list of people (an option with `multiple`), 0.18 for the popup on the day itself.
+api: "0.18"
 icon: calendar
 maintainer: Kuehnhackel
 license: MIT
@@ -14,18 +14,33 @@ requires:
 boards: any
 flash_kb: 8
 
+permissions:
+  # The tile and the popup ask Home Assistant for the coming events of the calendars chosen for the tile.
+  ha_commands: ["call_service:calendar.get_events"]
+
 tiles:
-  # The coming birthdays and days of remembrance of the people a person types in, with the age they turn ("turns 40")
-  # or the years since they died ("2 years since passing"). It draws on the screen alone: no Home Assistant entity,
-  # no data from the internet; the screen's own clock moves it on at midnight.
+  # The coming birthdays and days of remembrance, with the age people turn ("turns 40") or the years since they died
+  # ("2 years since passing"): from a calendar of Home Assistant ("Toni feiert den 40. Geburtstag"), from people typed
+  # in, or both. The screen's own clock moves it on at midnight.
   - id: upcoming
     name: tile_name
     icon: calendar
     sizes: { min: 1x1, max: 4x4 }
-    # Up to 6 rows of 4 labels, the hero's 3, and the list of 16 people.
-    memory: 3600
+    # Up to 6 rows of 4 labels, the hero's 3, 16 people, 32 events of the calendar and the list they make together.
+    memory: 9000
+    domains: [calendar]
+    attributes: [message, start_time]
     example: tile_example
+    # How the editor draws it: the calendar's next event.
+    preview: { title: "{name}", value: "{message}" }
     options:
       - { id: people, kind: text, multiple: 16, label: people, hint: people_hint }
       - { id: departed_birthdays, kind: toggle, default: true, label: departed_birthdays, hint: departed_birthdays_hint }
       - { id: remembrance, kind: toggle, default: true, label: remembrance, hint: remembrance_hint }
+      # A calendar of appointments the popup shows beside the birthdays ("Augenarzt, 08:00 - 09:00").
+      - { id: appointments, kind: entity, domains: [calendar], label: appointments, hint: appointments_hint }
+
+# The popup on the day itself: whether it shows, and from which hour (entities of plugin.yaml, their names as ids).
+settings:
+  - { key: birthday_popup, label: setting_popup, hint: setting_popup_hint }
+  - { key: birthday_popup_hour, label: setting_popup_hour, hint: setting_popup_hour_hint }

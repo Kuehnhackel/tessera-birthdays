@@ -1,3 +1,30 @@
-# What a screen gets when it takes this plugin: the component, configured. Tessera includes this file from the screen's
-# <name>.plugins.yaml and adds this plugin's components/ folder as an ESPHome external component.
+# What a screen gets when it takes this plugin: the component, configured, and its two settings. Tessera includes this
+# file from the screen's <name>.plugins.yaml and adds this plugin's components/ folder as an ESPHome external component.
+
+# Whether the popup shows on the day itself, and from which hour: kept on the screen, shown in Home Assistant, in the
+# plugin's details in the editor and on the screen's settings page.
+switch:
+  - platform: template
+    id: birthdays_popup
+    name: "Birthday popup"
+    icon: mdi:calendar
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    entity_category: config
+
+number:
+  - platform: template
+    id: birthdays_popup_hour
+    name: "Birthday popup hour"
+    icon: mdi:clock-outline
+    optimistic: true
+    min_value: 0
+    max_value: 23
+    step: 1
+    initial_value: 8
+    restore_value: true
+    entity_category: config
+
 birthdays:
+  popup: birthdays_popup
+  popup_hour: birthdays_popup_hour
