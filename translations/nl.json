@@ -1,0 +1,24 @@
+{
+  "_meta": { "name": "Nederlands" },
+  "screen": {
+    "turns": "wordt {n}",
+    "would_turn": "zou {n} worden",
+    "birthday": "Verjaardag",
+    "since_passing": "1 jaar overleden | {n} jaar overleden",
+    "remembrance": "Sterfdag",
+    "today": "Vandaag",
+    "nobody": "Voeg mensen toe in de editor"
+  },
+  "app": {
+    "name": "Verjaardagen",
+    "summary": "De komende verjaardagen met de leeftijd, en hoe lang dierbaren al overleden zijn.",
+    "tile_name": "Verjaardagen",
+    "tile_example": "Ralf wordt 40, over 5 dagen",
+    "people": "Mensen",
+    "people_hint": "Eén per regel: naam, verjaardag en bij wie overleden is de sterfdag. Zoals: Ralf, 05.12.1986 of Oma, 02.03.1938, 30.11.2024. Jaar-maand-dag kan ook; laat het jaar weg als je het niet weet.",
+    "departed_birthdays": "Verjaardagen van overledenen",
+    "departed_birthdays_hint": "Ook de verjaardag van wie overleden is, met de leeftijd die die zou worden.",
+    "remembrance": "Sterfdagen",
+    "remembrance_hint": "De sterfdag tonen, met de jaren sindsdien."
+  }
+}

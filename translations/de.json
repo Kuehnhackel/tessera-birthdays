@@ -1,0 +1,24 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {
+    "turns": "wird {n}",
+    "would_turn": "wäre {n} geworden",
+    "birthday": "Geburtstag",
+    "since_passing": "1 Jahr verstorben | {n} Jahre verstorben",
+    "remembrance": "Todestag",
+    "today": "Heute",
+    "nobody": "Personen im Editor eintragen"
+  },
+  "app": {
+    "name": "Geburtstage",
+    "summary": "Die nächsten Geburtstage mit dem Alter, und wie lange liebe Menschen schon verstorben sind.",
+    "tile_name": "Geburtstage",
+    "tile_example": "Ralf wird 40, in 5 Tagen",
+    "people": "Personen",
+    "people_hint": "Eine pro Zeile: Name, Geburtstag und bei Verstorbenen der Todestag. Zum Beispiel: Ralf, 05.12.1986 oder Oma, 02.03.1938, 30.11.2024. Jahr-Monat-Tag geht auch; ohne Jahr, wenn du es nicht weißt.",
+    "departed_birthdays": "Geburtstage Verstorbener",
+    "departed_birthdays_hint": "Auch den Geburtstag Verstorbener zeigen, mit dem Alter, das sie erreicht hätten.",
+    "remembrance": "Todestage",
+    "remembrance_hint": "Den Todestag zeigen, mit den Jahren seitdem."
+  }
+}

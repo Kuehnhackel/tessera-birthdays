@@ -1,0 +1,24 @@
+# What tools/preview.py shows: the tile on every kind of screen (docs/PREVIEW.md). The dates are fixed, so what the
+# tile says depends on the day of the run. Never put a secret here.
+tiles:
+  - tile: upcoming
+    name: Birthdays
+    options:
+      people:
+        - "Ralf, 05.12.1986"
+        - "Grandma, 02.03.1938, 30.11.2024"
+        - "Anna, 24.12.2019"
+        - "Grandpa Erich 1935-01-14 + 2019-08-02"
+        - "Lena, 17.01.1992"
+        - "Tom, 29.02."
+        - "Sophie, 08.04.2001"
+  - tile: upcoming
+    name: Remembrance only
+    sizes: [1x1, 2x1]
+    options:
+      people:
+        - "Grandma, 02.03.1938, 30.11.2024"
+      departed_birthdays: false
+  - tile: upcoming
+    name: Nobody yet
+    sizes: [2x2]

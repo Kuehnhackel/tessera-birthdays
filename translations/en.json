@@ -1,0 +1,24 @@
+{
+  "_meta": { "name": "English" },
+  "screen": {
+    "turns": "turns {n}",
+    "would_turn": "would be {n}",
+    "birthday": "Birthday",
+    "since_passing": "1 year since passing | {n} years since passing",
+    "remembrance": "Day of remembrance",
+    "today": "Today",
+    "nobody": "Add people in the editor"
+  },
+  "app": {
+    "name": "Birthdays",
+    "summary": "Coming birthdays with the age people turn, and the years since loved ones passed away.",
+    "tile_name": "Birthdays",
+    "tile_example": "Ralf turns 40 in 5 days",
+    "people": "People",
+    "people_hint": "One per line: name, birthday and, for someone who died, the day they died. Such as: Ralf, 05.12.1986 or Grandma, 02.03.1938, 30.11.2024. Year-month-day works too; leave out the year if you do not know it.",
+    "departed_birthdays": "Birthdays of the departed",
+    "departed_birthdays_hint": "Also show the birthday of someone who died, with the age they would have turned.",
+    "remembrance": "Days of remembrance",
+    "remembrance_hint": "Show the day someone died, with the years since."
+  }
+}

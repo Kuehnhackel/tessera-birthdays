@@ -1,0 +1,31 @@
+# The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
+# every name, label and hint below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md).
+id: birthdays
+version: 0.1.0
+# 0.12 for the list of people (an option with `multiple`).
+api: "0.12"
+icon: calendar
+maintainer: Kuehnhackel
+license: MIT
+stage: beta
+topics: [time, calendar]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 8
+
+tiles:
+  # The coming birthdays and days of remembrance of the people a person types in, with the age they turn ("turns 40")
+  # or the years since they died ("2 years since passing"). It draws on the screen alone: no Home Assistant entity,
+  # no data from the internet; the screen's own clock moves it on at midnight.
+  - id: upcoming
+    name: tile_name
+    icon: calendar
+    sizes: { min: 1x1, max: 4x4 }
+    # Up to 6 rows of 4 labels, the hero's 3, and the list of 16 people.
+    memory: 3600
+    example: tile_example
+    options:
+      - { id: people, kind: text, multiple: 16, label: people, hint: people_hint }
+      - { id: departed_birthdays, kind: toggle, default: true, label: departed_birthdays, hint: departed_birthdays_hint }
+      - { id: remembrance, kind: toggle, default: true, label: remembrance, hint: remembrance_hint }
