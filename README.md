@@ -66,3 +66,30 @@ screen started; on most screens that is right away. It asks the calendar for tod
 - The tile counts on the screen's own clock and moves on at midnight.
 - It uses no internet service. The calendar's events come from Home Assistant through Tessera
   (`calendar.get_events`); the people typed in stay in the tile's settings.
+
+## A hobby project
+
+I make this plugin in my spare time, privately and not for money, and share it free as open source under the
+[MIT License](LICENSE). It stays free: there is no paid version, no paid feature and no paid support.
+
+Bug reports and ideas are welcome. Please keep in mind:
+
+- There is no support and no promised response time. I answer when I can, and that may take days or weeks.
+- Not every wish gets built. I add what fits the plugin and what I can keep working for a long time.
+- Pull requests are welcome. For a larger change, please open an issue first, so we can agree on the way.
+
+### No warranty, no liability
+
+The plugin comes "as is", without any warranty and without promised support, updates or fixes. You use it at your own
+risk. As far as the law allows, I am not liable for any damage or loss of data from using it. The full terms are in
+the [MIT License](LICENSE).
+
+### Buy me a coffee
+
+If the plugin is useful to you and you would like to say thank you, you can buy me a coffee. It is entirely voluntary:
+a thank-you, not a payment. It buys no support, no feature and no response time, and the plugin is the same for
+everyone, whether they give or not.
+
+[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=kuehnhackel&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://buymeacoffee.com/kuehnhackel)
+
+☕ [buymeacoffee.com/kuehnhackel](https://buymeacoffee.com/kuehnhackel)

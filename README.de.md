@@ -67,3 +67,33 @@ einmal zu sehen war, und fragt beim Erscheinen den Kalender nach den Terminen vo
 - Die Kachel zählt mit der Uhr des Bildschirms und springt um Mitternacht weiter.
 - Sie nutzt keinen Internetdienst. Die Termine kommen über Tessera aus Home Assistant (`calendar.get_events`); die
   eingetragenen Personen bleiben in den Einstellungen der Kachel.
+
+## Ein Hobbyprojekt
+
+Ich mache dieses Plugin in meiner Freizeit, privat und nicht für Geld, und teile es kostenlos als Open Source unter der
+[MIT-Lizenz](LICENSE). Es bleibt kostenlos: Es gibt keine bezahlte Version, keine bezahlten Funktionen und keinen
+bezahlten Support.
+
+Fehlermeldungen und Ideen sind willkommen. Bitte bedenke dabei:
+
+- Es gibt keinen Support und keine zugesagte Antwortzeit. Ich antworte, wenn ich Zeit habe, und das kann Tage oder
+  Wochen dauern.
+- Nicht jeder Wunsch wird umgesetzt. Ich baue ein, was zum Plugin passt und was ich auf Dauer pflegen kann.
+- Pull Requests sind willkommen. Für eine größere Änderung öffne bitte zuerst ein Issue, damit wir uns über den Weg
+  einig werden.
+
+### Keine Gewährleistung, keine Haftung
+
+Das Plugin wird so bereitgestellt, wie es ist, ohne Gewährleistung und ohne zugesagten Support, Updates oder
+Fehlerbehebungen. Du nutzt es auf eigenes Risiko. Soweit gesetzlich zulässig, hafte ich nicht für Schäden oder
+Datenverlust durch seine Nutzung. Die vollständigen Bedingungen stehen in der [MIT-Lizenz](LICENSE).
+
+### Spendier mir einen Kaffee
+
+Wenn dir das Plugin nützt und du Danke sagen möchtest, kannst du mir einen Kaffee spendieren. Das ist ganz freiwillig:
+ein Dankeschön, keine Bezahlung. Es kauft keinen Support, keine Funktion und keine Antwortzeit, und das Plugin ist für
+alle gleich, ob sie etwas geben oder nicht.
+
+[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=kuehnhackel&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://buymeacoffee.com/kuehnhackel)
+
+☕ [buymeacoffee.com/kuehnhackel](https://buymeacoffee.com/kuehnhackel)

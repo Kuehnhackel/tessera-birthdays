@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.2
+- The README says what the plugin is: a hobby project, free, without warranty, with a way to say thanks.
+
 ## 0.4.1
 - The README says which screen the plugin was tried on.
 
