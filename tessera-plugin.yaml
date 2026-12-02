@@ -1,7 +1,7 @@
 # The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
 # every name, label and hint below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md).
 id: birthdays
-version: 0.4.0
+version: 0.4.1
 # 0.12 for the list of people (an option with `multiple`), 0.18 for the popup on the day itself.
 api: "0.18"
 icon: calendar

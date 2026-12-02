@@ -62,6 +62,7 @@ einmal zu sehen war, und fragt beim Erscheinen den Kalender nach den Terminen vo
 
 ## Gut zu wissen
 
+- Getestet auf dem CrowPanel Advanced 10.1 ESP32-P4.
 - Bis zu 16 eingetragene Personen pro Kachel, und so viele, wie der Kalender hat.
 - Die Kachel zählt mit der Uhr des Bildschirms und springt um Mitternacht weiter.
 - Sie nutzt keinen Internetdienst. Die Termine kommen über Tessera aus Home Assistant (`calendar.get_events`); die

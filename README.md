@@ -61,6 +61,7 @@ screen started; on most screens that is right away. It asks the calendar for tod
 
 ## Good to know
 
+- Tried on the CrowPanel Advanced 10.1 ESP32-P4.
 - Up to 16 people typed in per tile, and as many as the calendar has.
 - The tile counts on the screen's own clock and moves on at midnight.
 - It uses no internet service. The calendar's events come from Home Assistant through Tessera

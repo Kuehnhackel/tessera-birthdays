@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1
+- The README says which screen the plugin was tried on.
+
 ## 0.4.0
 - The popup on the day can show the day's appointments too, with their times ("Augenarzt, 08:00 - 09:00"): choose
   their calendar under **Appointments in the popup** in the tile's inspector. It shows even on a day with only
