@@ -26,6 +26,7 @@ the screen is awake, and goes with a tap or its X.
 7. Optional: under **Layout**, choose **Whole sentence** for one line per entry, as in Home Assistant ("Toni feiert den
    40. Geburtstag", "Augenarzt, 08:00 - 09:00"), instead of **Two lines** (the name, "turns 40" under it). About twice
    as many fit the tile.
+8. Optional: switch on **Always the date** to show the date for the coming 7 days too, instead of "In 3 days".
 
 ## The calendar's titles
 

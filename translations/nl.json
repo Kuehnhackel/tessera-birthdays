@@ -40,6 +40,8 @@
     "style": "Weergave",
     "style_hint": "Twee regels per item (de naam, \"wordt 40\" eronder) of de hele zin op één regel, zoals in Home Assistant. Op één regel passen er ongeveer twee keer zoveel in de tegel.",
     "style_lines": "Twee regels",
-    "style_sentence": "Hele zin"
+    "style_sentence": "Hele zin",
+    "dates": "Altijd de datum",
+    "dates_hint": "Ook voor de komende 7 dagen de datum in plaats van \"Morgen\" of \"Over 3 dagen\", zodat elke regel er hetzelfde uitziet. Vandaag blijft \"Vandaag\"."
   }
 }

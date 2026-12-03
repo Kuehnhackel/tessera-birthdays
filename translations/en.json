@@ -40,6 +40,8 @@
     "style": "Layout",
     "style_hint": "Two lines per entry (the name, \"turns 40\" under it) or the whole sentence on one line, as in Home Assistant. On one line about twice as many fit the tile.",
     "style_lines": "Two lines",
-    "style_sentence": "Whole sentence"
+    "style_sentence": "Whole sentence",
+    "dates": "Always the date",
+    "dates_hint": "The date for the coming 7 days too, instead of \"Tomorrow\" or \"In 3 days\", so every row looks the same. Today stays \"Today\"."
   }
 }

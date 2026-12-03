@@ -365,6 +365,7 @@ class UpcomingTile : public tessera::Tile {
     }
     plugin_->remember(slot_);
     sentence_ = strcmp(c.options["style"] | "lines", "sentence") == 0;
+    dates_ = c.options["dates"] | false;
 
     // A row: a mark, the name, what (turns 40) under it, and when on the right. Two lines of text per row; one with
     // the whole sentence.
@@ -488,7 +489,7 @@ class UpcomingTile : public tessera::Tile {
   // "Today", "Tomorrow", "In 3 days" for the coming week, the date after that ("Sat 5 Dec").
   std::string when_text(int32_t days, int32_t day) const {
     if (days == 0) return plugin_->text("today");
-    if (days <= 7) return tessera::days_text(days);
+    if (days <= 7 && !dates_) return tessera::days_text(days);  // "always the date": the same in every row
     return tessera::date_text(static_cast<uint32_t>(day) * 86400u + 43200u);
   }
 
@@ -580,7 +581,7 @@ class UpcomingTile : public tessera::Tile {
 
   Birthdays *plugin_;
   int width_ = 0, height_ = 0, mark_w_ = 0, rows_ = 0, top_ = 0;
-  bool hero_ = false, sentence_ = false, answered_ = false, failed_ = false;
+  bool hero_ = false, sentence_ = false, dates_ = false, answered_ = false, failed_ = false;
   Slot slot_;
   Event events_[MAX_EVENTS];
   int count_ = 0;

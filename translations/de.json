@@ -40,6 +40,8 @@
     "style": "Darstellung",
     "style_hint": "Zwei Zeilen pro Eintrag (Name und „wird 40“ darunter) oder der ganze Satz in einer Zeile, wie in Home Assistant. In einer Zeile passen etwa doppelt so viele Einträge in die Kachel.",
     "style_lines": "Zwei Zeilen",
-    "style_sentence": "Ganzer Satz"
+    "style_sentence": "Ganzer Satz",
+    "dates": "Immer das Datum",
+    "dates_hint": "Auch für die nächsten 7 Tage das Datum statt „Morgen“ oder „In 3 Tagen“, damit alle Zeilen gleich aussehen. Heute bleibt „Heute“."
   }
 }

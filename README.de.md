@@ -28,6 +28,7 @@ Bildschirm wach ist, und verschwindet mit einem Tipp oder dem X.
 7. Optional: Wähle unter **Darstellung** **Ganzer Satz** für eine Zeile pro Eintrag wie in Home Assistant („Toni feiert
    den 40. Geburtstag“, „Augenarzt, 08:00 - 09:00“) statt **Zwei Zeilen** (Name und „wird 40“ darunter). Dann passen
    etwa doppelt so viele Einträge in die Kachel.
+8. Optional: Schalte **Immer das Datum** ein, damit auch die nächsten 7 Tage mit Datum statt „In 3 Tagen“ stehen.
 
 ## Die Titel im Kalender
 

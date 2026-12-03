@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1
+- New switch **Always the date**: the date in every row, also for the coming week instead of "In 3 days".
+
 ## 0.5.0
 - A taller tile shows up to 16 rows instead of 6, and the tile can be as large as the screen's whole grid (up to 9×9).
 - New option **Layout**: **Whole sentence** shows each entry on one line, as Home Assistant writes it ("Toni feiert den
