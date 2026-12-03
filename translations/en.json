@@ -13,7 +13,12 @@
     "more": "and 1 more | and {n} more",
     "nothing_coming": "Nothing coming up",
     "calendar_failed": "Calendar not reachable",
-    "all_day": "All day"
+    "all_day": "All day",
+    "sentence_turns": "{name} turns {n}",
+    "sentence_birthday": "{name}'s birthday",
+    "sentence_would_turn": "{name} would have turned {n}",
+    "sentence_since_passing": "{name} passed away 1 year ago | {name} passed away {n} years ago",
+    "sentence_remembrance": "{name}'s day of remembrance"
   },
   "app": {
     "name": "Birthdays",
@@ -31,6 +36,10 @@
     "setting_popup_hour": "Popup from",
     "setting_popup_hour_hint": "The hour from which it shows, when the screen is awake (8 is 8 in the morning).",
     "appointments": "Appointments in the popup",
-    "appointments_hint": "Optional: a calendar whose appointments of the day the popup shows too, with their times."
+    "appointments_hint": "Optional: a calendar whose appointments of the day the popup shows too, with their times.",
+    "style": "Layout",
+    "style_hint": "Two lines per entry (the name, \"turns 40\" under it) or the whole sentence on one line, as in Home Assistant. On one line about twice as many fit the tile.",
+    "style_lines": "Two lines",
+    "style_sentence": "Whole sentence"
   }
 }

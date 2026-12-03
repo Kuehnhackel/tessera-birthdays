@@ -13,7 +13,12 @@
     "more": "en nog 1 | en nog {n}",
     "nothing_coming": "Niets in zicht",
     "calendar_failed": "Agenda niet bereikbaar",
-    "all_day": "Hele dag"
+    "all_day": "Hele dag",
+    "sentence_turns": "{name} wordt {n}",
+    "sentence_birthday": "{name} is jarig",
+    "sentence_would_turn": "{name} zou {n} zijn geworden",
+    "sentence_since_passing": "{name} is 1 jaar geleden overleden | {name} is {n} jaar geleden overleden",
+    "sentence_remembrance": "Sterfdag van {name}"
   },
   "app": {
     "name": "Verjaardagen",
@@ -31,6 +36,10 @@
     "setting_popup_hour": "Popup vanaf",
     "setting_popup_hour_hint": "Het uur vanaf wanneer hij verschijnt, als het scherm wakker is (8 is 8 uur 's ochtends).",
     "appointments": "Afspraken in de popup",
-    "appointments_hint": "Optioneel: een agenda waarvan de popup de afspraken van de dag ook toont, met de tijd."
+    "appointments_hint": "Optioneel: een agenda waarvan de popup de afspraken van de dag ook toont, met de tijd.",
+    "style": "Weergave",
+    "style_hint": "Twee regels per item (de naam, \"wordt 40\" eronder) of de hele zin op één regel, zoals in Home Assistant. Op één regel passen er ongeveer twee keer zoveel in de tegel.",
+    "style_lines": "Twee regels",
+    "style_sentence": "Hele zin"
   }
 }

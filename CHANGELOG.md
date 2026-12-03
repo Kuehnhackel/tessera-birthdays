@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+- A taller tile shows up to 16 rows instead of 6, and the tile can be as large as the screen's whole grid (up to 9×9).
+- New option **Layout**: **Whole sentence** shows each entry on one line, as Home Assistant writes it ("Toni feiert den
+  40. Geburtstag", "Mutti ist vor 24 Jahren gestorben"), so about twice as many fit.
+- Appointments of the tile's calendar ("Augenarzt") show their time ("08:00 - 09:00").
+
 ## 0.4.2
 - The README says what the plugin is: a hobby project, free, without warranty, with a way to say thanks.
 

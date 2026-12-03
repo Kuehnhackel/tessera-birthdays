@@ -80,7 +80,7 @@ static bool parse_person(const char *line, Person &p) {
   return true;
 }
 
-static constexpr int MAX_ROWS = 6;
+static constexpr int MAX_ROWS = 16;  // a tall tile shows as many as fit, up to this
 static constexpr int POPUP_ROWS = 6;
 static constexpr int CALENDAR_DAYS = 366;
 
@@ -105,6 +105,7 @@ static bool next_of(const Date &d, int32_t today, int year, Kind kind, const cha
   e.day = day;
   e.years = d.year ? y - d.year : -1;
   e.kind = kind;
+  e.time[0] = '\0';  // a person's day is a whole day
   copy_name(e.name, name);
   return true;
 }
@@ -128,7 +129,7 @@ static void sort_events(Event *events, int count) {
     if (a.day != b.day) return a.day < b.day;
     const bool aa = a.kind == Kind::APPOINTMENT, ba = b.kind == Kind::APPOINTMENT;
     if (aa != ba) return ba;                                   // people first, then the appointments
-    if (aa && strcmp(a.time, b.time) != 0) return strcmp(a.time, b.time) < 0;
+    if (strcmp(a.time, b.time) != 0) return strcmp(a.time, b.time) < 0;  // a whole day ("") first
     return strcmp(a.name, b.name) < 0;
   });
 }
@@ -211,6 +212,20 @@ static int32_t day_of(const char *start) {
   return civil_days(y, static_cast<unsigned>(m), static_cast<unsigned>(d));
 }
 
+// "08:00" of "2026-12-07T08:00:00+01:00", empty for a day without a time.
+static std::string clock_of(const char *when) {
+  if (!when || strlen(when) < 16 || when[10] != 'T') return "";
+  return std::string(when + 11, 5);
+}
+
+// An event's time: "08:00 - 09:00", "08:00" without an end, empty for a whole day.
+static void set_time(Event &e, const char *start, const char *end) {
+  const std::string from = clock_of(start), to = clock_of(end);
+  const std::string time = from.empty() ? "" : to.empty() ? from : from + " - " + to;
+  strncpy(e.time, time.c_str(), sizeof(e.time) - 1);
+  e.time[sizeof(e.time) - 1] = '\0';
+}
+
 // The events of an answer to calendar.get_events from today on, added to `events`; the new count.
 // {"re", "ok": true, "result": {"calendar.x": {"events": [{"start": "2026-12-26", "summary": "..."}, ...]}}}
 static int read_answer(JsonObjectConst message, int32_t today, Event *events, int count, int most, int32_t only = 0) {
@@ -223,16 +238,13 @@ static int read_answer(JsonObjectConst message, int32_t today, Event *events, in
       read_title(ev["summary"] | "", e);
       if (!e.name[0]) continue;
       e.day = day;
+      e.time[0] = '\0';
+      // An appointment of the calendar keeps its time ("08:00 - 09:00"); a birthday is a whole day.
+      if (e.kind == Kind::OTHER) set_time(e, ev["start"] | "", ev["end"] | "");
       ++count;
     }
   }
   return count;
-}
-
-// "08:00" of "2026-12-07T08:00:00+01:00", empty for a day without a time.
-static std::string clock_of(const char *when) {
-  if (!when || strlen(when) < 16 || when[10] != 'T') return "";
-  return std::string(when + 11, 5);
 }
 
 // Today's appointments of an answer to calendar.get_events, added to `events`: the title whole and the time.
@@ -248,10 +260,7 @@ static int read_appointments(JsonObjectConst message, int32_t day, Event *events
       e.kind = Kind::APPOINTMENT;
       e.day = day;
       e.years = -1;
-      const std::string from = clock_of(start), to = clock_of(ev["end"] | "");
-      const std::string time = from.empty() ? "" : to.empty() ? from : from + " - " + to;
-      strncpy(e.time, time.c_str(), sizeof(e.time) - 1);
-      e.time[sizeof(e.time) - 1] = '\0';
+      set_time(e, start, ev["end"] | "");
       ++count;
     }
   }
@@ -272,7 +281,32 @@ static std::string what_text(const tessera::Plugin *plugin, const Event &e) {
       return e.time[0] ? std::string(e.time) : std::string(plugin->text("all_day"));
     case Kind::OTHER:
     default:
-      return "";
+      return e.time;  // an appointment of the tile's calendar: its time, nothing for a whole day
+  }
+}
+
+static std::string with_name(std::string text, const char *name) {
+  const std::string mark = "{name}";
+  const size_t at = text.find(mark);
+  if (at != std::string::npos) text.replace(at, mark.size(), name);
+  return text;
+}
+
+// The whole sentence on one line: "Toni feiert den 40. Geburtstag", "Mutti ist vor 24 Jahren gestorben",
+// "Augenarzt, 08:00 - 09:00".
+static std::string sentence_text(const tessera::Plugin *plugin, const Event &e) {
+  switch (e.kind) {
+    case Kind::BIRTHDAY:
+      return e.years > 0 ? with_name(tessera::format(plugin->text("sentence_turns"), e.years), e.name)
+                         : with_name(plugin->text("sentence_birthday"), e.name);
+    case Kind::DEPARTED_BIRTHDAY:
+      return e.years > 0 ? with_name(tessera::format(plugin->text("sentence_would_turn"), e.years), e.name)
+                         : with_name(plugin->text("sentence_birthday"), e.name);
+    case Kind::REMEMBRANCE:
+      return e.years > 0 ? with_name(tessera::format(plugin->text("sentence_since_passing"), e.years), e.name)
+                         : with_name(plugin->text("sentence_remembrance"), e.name);
+    default:
+      return e.time[0] ? std::string(e.name) + ", " + e.time : std::string(e.name);
   }
 }
 
@@ -330,9 +364,11 @@ class UpcomingTile : public tessera::Tile {
       plugin_->attach(this);
     }
     plugin_->remember(slot_);
+    sentence_ = strcmp(c.options["style"] | "lines", "sentence") == 0;
 
-    // A row: a mark, the name, what (turns 40) under it, and when on the right. Two lines of text per row.
-    const int name_h = ui::line_height(Font::BODY_LARGE), what_h = ui::line_height(Font::BODY);
+    // A row: a mark, the name, what (turns 40) under it, and when on the right. Two lines of text per row; one with
+    // the whole sentence.
+    const int name_h = ui::line_height(Font::BODY_LARGE), what_h = sentence_ ? 0 : ui::line_height(Font::BODY);
     const int gap = ui::px(ui::large() ? 10 : 6);
     // The tile's name from the editor ("Birthdays") over the rows, when the tile has one and room for it.
     const char *title = c.name ? c.name : "";
@@ -369,9 +405,11 @@ class UpcomingTile : public tessera::Tile {
       lv_obj_set_pos(r.mark, 0, r.y + (name_h - dot) / 2);
       r.name = ui::label(c.parent, Font::BODY_LARGE, theme::INK);
       lv_obj_set_pos(r.name, mark_w_, r.y);
-      r.what = ui::label(c.parent, Font::BODY, theme::MUTED);
-      lv_obj_set_pos(r.what, mark_w_, r.y + name_h);
-      lv_obj_set_size(r.what, std::max(1, width_ - mark_w_), what_h);
+      if (!sentence_) {
+        r.what = ui::label(c.parent, Font::BODY, theme::MUTED);
+        lv_obj_set_pos(r.what, mark_w_, r.y + name_h);
+        lv_obj_set_size(r.what, std::max(1, width_ - mark_w_), what_h);
+      }
       r.when = ui::label(c.parent, Font::BODY, theme::MUTED);
       lv_obj_set_style_text_align(r.when, LV_TEXT_ALIGN_RIGHT, 0);
     }
@@ -473,7 +511,7 @@ class UpcomingTile : public tessera::Tile {
       lv_obj_set_style_opa(r.mark, shown ? LV_OPA_COVER : LV_OPA_TRANSP, 0);
       if (!shown) {
         ui::set_text(r.name, "");
-        ui::set_text(r.what, "");
+        if (r.what) ui::set_text(r.what, "");
         ui::set_text(r.when, "");
         continue;
       }
@@ -486,7 +524,7 @@ class UpcomingTile : public tessera::Tile {
       lv_obj_set_pos(r.when, width_ - when_w, r.y + (name_h - when_h) / 2);
       ui::set_text(r.when, when);
       lv_obj_set_size(r.name, std::max(1, width_ - mark_w_ - when_w - ui::px(6)), name_h);
-      ui::set_text(r.name, e.name);
+      ui::set_text(r.name, sentence_ ? sentence_text(plugin_, e) : std::string(e.name));
       // Today's birthday stands out in the accent; a day of remembrance stays quiet.
       if (days == 0 && e.kind == Kind::BIRTHDAY) {
         ui::set_tone(r.name, tessera::Tone::ACCENT, theme::INK);
@@ -495,8 +533,10 @@ class UpcomingTile : public tessera::Tile {
         ui::set_color(r.name, theme::INK);
         ui::set_color(r.when, theme::MUTED);
       }
-      ui::set_color(r.what, theme::MUTED);
-      ui::set_text(r.what, what_text(plugin_, e));
+      if (r.what) {
+        ui::set_color(r.what, theme::MUTED);
+        ui::set_text(r.what, what_text(plugin_, e));
+      }
     }
   }
 
@@ -540,7 +580,7 @@ class UpcomingTile : public tessera::Tile {
 
   Birthdays *plugin_;
   int width_ = 0, height_ = 0, mark_w_ = 0, rows_ = 0, top_ = 0;
-  bool hero_ = false, answered_ = false, failed_ = false;
+  bool hero_ = false, sentence_ = false, answered_ = false, failed_ = false;
   Slot slot_;
   Event events_[MAX_EVENTS];
   int count_ = 0;

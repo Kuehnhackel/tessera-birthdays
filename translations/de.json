@@ -13,7 +13,12 @@
     "more": "und 1 weitere Person | und {n} weitere",
     "nothing_coming": "Nichts in Sicht",
     "calendar_failed": "Kalender nicht erreichbar",
-    "all_day": "Ganztägig"
+    "all_day": "Ganztägig",
+    "sentence_turns": "{name} feiert den {n}. Geburtstag",
+    "sentence_birthday": "{name} hat Geburtstag",
+    "sentence_would_turn": "{name} wäre {n} geworden",
+    "sentence_since_passing": "{name} ist vor 1 Jahr gestorben | {name} ist vor {n} Jahren gestorben",
+    "sentence_remembrance": "Todestag von {name}"
   },
   "app": {
     "name": "Geburtstage",
@@ -31,6 +36,10 @@
     "setting_popup_hour": "Popup ab",
     "setting_popup_hour_hint": "Ab dieser Stunde erscheint es, wenn der Bildschirm wach ist (8 ist 8 Uhr morgens).",
     "appointments": "Termine im Popup",
-    "appointments_hint": "Optional: ein Kalender, dessen Termine des Tages das Popup mit Uhrzeit auch zeigt, zum Beispiel calendar.termine."
+    "appointments_hint": "Optional: ein Kalender, dessen Termine des Tages das Popup mit Uhrzeit auch zeigt, zum Beispiel calendar.termine.",
+    "style": "Darstellung",
+    "style_hint": "Zwei Zeilen pro Eintrag (Name und „wird 40“ darunter) oder der ganze Satz in einer Zeile, wie in Home Assistant. In einer Zeile passen etwa doppelt so viele Einträge in die Kachel.",
+    "style_lines": "Zwei Zeilen",
+    "style_sentence": "Ganzer Satz"
   }
 }

@@ -13,7 +13,8 @@ the screen is awake, and goes with a tap or its X.
 ## Set up
 
 1. Add the plugin to a screen in Tessera. The screen builds once.
-2. In Layout, place the **Birthdays** tile from the library's Plugins group. A larger tile shows more days at once.
+2. In Layout, place the **Birthdays** tile from the library's Plugins group. A larger tile shows more days at once: up to
+   16 rows, and the tile can be as large as the screen's whole grid (5×5 on the 10-inch screens).
 3. In the inspector, choose your birthday calendar of Home Assistant as the tile's entity (a Local Calendar, Google,
    CalDAV, or one an integration makes).
 4. Optional: add people under **People** that are not in the calendar, one line each: the name, the birthday and, for
@@ -22,6 +23,9 @@ the screen is awake, and goes with a tap or its X.
    appointments too, with their times.
 6. Optional: switch off **Birthdays of the departed** or **Days of remembrance** if you do not want those shown (they
    apply to the people typed in).
+7. Optional: under **Layout**, choose **Whole sentence** for one line per entry, as in Home Assistant ("Toni feiert den
+   40. Geburtstag", "Augenarzt, 08:00 - 09:00"), instead of **Two lines** (the name, "turns 40" under it). About twice
+   as many fit the tile.
 
 ## The calendar's titles
 
@@ -34,7 +38,7 @@ The tile asks Home Assistant for the calendar's events of the coming year and re
 | `Oma wäre heute 90 geworden` | Oma · would be 90 |
 | `Ralf turns 40` | Ralf · turns 40 |
 | `Geburtstag Ralf`, `Todestag Oma` | Ralf · Birthday, Oma · Day of remembrance |
-| anything else | the title whole, with a blue dot |
+| anything else, such as `Augenarzt` | the title whole, with a blue dot, and its time when it has one (08:00 - 09:00) |
 
 Emoji in the titles are left out: the screen's fonts do not have them. The age comes from the title, so a calendar
 whose titles say it (as the Anniversaries and Birthdays integrations make them) shows it; one with only names shows
@@ -62,7 +66,7 @@ screen started; on most screens that is right away. It asks the calendar for tod
 ## Good to know
 
 - Tried on the CrowPanel Advanced 10.1 ESP32-P4.
-- Up to 16 people typed in per tile, and as many as the calendar has.
+- Up to 16 people typed in per tile, and as many as the calendar has; up to 16 rows on the tile.
 - The tile counts on the screen's own clock and moves on at midnight.
 - It uses no internet service. The calendar's events come from Home Assistant through Tessera
   (`calendar.get_events`); the people typed in stay in the tile's settings.

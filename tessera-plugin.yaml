@@ -1,7 +1,7 @@
 # The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
 # every name, label and hint below is a key into translations/<language>.json, part "app" (docs/MANIFEST.md).
 id: birthdays
-version: 0.4.2
+version: 0.5.0
 # 0.12 for the list of people (an option with `multiple`), 0.18 for the popup on the day itself.
 api: "0.18"
 icon: calendar
@@ -25,15 +25,24 @@ tiles:
   - id: upcoming
     name: tile_name
     icon: calendar
-    sizes: { min: 1x1, max: 4x4 }
-    # Up to 6 rows of 4 labels, the hero's 3, 16 people, 32 events of the calendar and the list they make together.
-    memory: 9000
+    sizes: { min: 1x1, max: 9x9 }
+    # Up to 16 rows of 4 labels, the hero's 3, 16 people, 32 events of the calendar and the list they make together.
+    memory: 16000
     domains: [calendar]
     attributes: [message, start_time]
     example: tile_example
     # How the editor draws it: the calendar's next event.
     preview: { title: "{name}", value: "{message}" }
     options:
+      # Two lines per entry (the name, "turns 40" under it), or the whole sentence on one ("Toni feiert den 40. Geburtstag").
+      - id: style
+        kind: choice
+        default: lines
+        label: style
+        hint: style_hint
+        choices:
+          - { value: lines, label: style_lines }
+          - { value: sentence, label: style_sentence }
       - { id: people, kind: text, multiple: 16, label: people, hint: people_hint }
       - { id: departed_birthdays, kind: toggle, default: true, label: departed_birthdays, hint: departed_birthdays_hint }
       - { id: remembrance, kind: toggle, default: true, label: remembrance, hint: remembrance_hint }

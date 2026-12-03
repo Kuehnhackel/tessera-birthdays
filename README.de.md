@@ -15,7 +15,8 @@ Bildschirm wach ist, und verschwindet mit einem Tipp oder dem X.
 
 1. Füge das Plugin in Tessera einem Bildschirm hinzu. Der Bildschirm wird einmal neu gebaut.
 2. Lege unter Layout die Kachel **Geburtstage** aus der Gruppe Plugins der Bibliothek an. Eine größere Kachel zeigt mehr
-   Tage auf einmal.
+   Tage auf einmal: bis zu 16 Zeilen, und sie kann so groß sein wie das ganze Raster des Bildschirms (auf den
+   10-Zoll-Bildschirmen 5×5).
 3. Wähle im Inspektor deinen Geburtstagskalender aus Home Assistant als Entität der Kachel (Local Calendar, Google,
    CalDAV oder einen, den eine Integration anlegt).
 4. Optional: Trag unter **Personen** Leute ein, die nicht im Kalender stehen, eine Zeile pro Person: Name, Geburtstag
@@ -24,6 +25,9 @@ Bildschirm wach ist, und verschwindet mit einem Tipp oder dem X.
    dann auch die Termine des Tages mit Uhrzeit.
 6. Optional: Schalte **Geburtstage Verstorbener** oder **Todestage** aus, wenn du sie nicht sehen möchtest (das gilt für
    die eingetragenen Personen).
+7. Optional: Wähle unter **Darstellung** **Ganzer Satz** für eine Zeile pro Eintrag wie in Home Assistant („Toni feiert
+   den 40. Geburtstag“, „Augenarzt, 08:00 - 09:00“) statt **Zwei Zeilen** (Name und „wird 40“ darunter). Dann passen
+   etwa doppelt so viele Einträge in die Kachel.
 
 ## Die Titel im Kalender
 
@@ -35,7 +39,7 @@ Die Kachel fragt Home Assistant nach den Terminen des nächsten Jahres und liest
 | `Mutti ist heute vor 24 Jahren gestorben` | Mutti · 24 Jahre verstorben |
 | `Oma wäre heute 90 geworden` | Oma · wäre 90 geworden |
 | `Geburtstag Ralf`, `Todestag Oma` | Ralf · Geburtstag, Oma · Todestag |
-| alles andere | der ganze Titel, mit blauem Punkt |
+| alles andere, etwa `Augenarzt` | der ganze Titel, mit blauem Punkt, und die Uhrzeit, wenn er eine hat (08:00 - 09:00) |
 
 Emojis im Titel lässt die Kachel weg, die Schriften des Bildschirms haben sie nicht. Das Alter kommt aus dem Titel:
 Ein Kalender, dessen Titel es nennen (wie bei den Integrationen Anniversaries oder Birthdays), zeigt es; einer mit nur
@@ -63,7 +67,7 @@ einmal zu sehen war, und fragt beim Erscheinen den Kalender nach den Terminen vo
 ## Gut zu wissen
 
 - Getestet auf dem CrowPanel Advanced 10.1 ESP32-P4.
-- Bis zu 16 eingetragene Personen pro Kachel, und so viele, wie der Kalender hat.
+- Bis zu 16 eingetragene Personen pro Kachel, und so viele, wie der Kalender hat; bis zu 16 Zeilen auf der Kachel.
 - Die Kachel zählt mit der Uhr des Bildschirms und springt um Mitternacht weiter.
 - Sie nutzt keinen Internetdienst. Die Termine kommen über Tessera aus Home Assistant (`calendar.get_events`); die
   eingetragenen Personen bleiben in den Einstellungen der Kachel.

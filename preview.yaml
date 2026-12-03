@@ -13,6 +13,16 @@ tiles:
         - "Tom, 29.02."
         - "Sophie, 08.04.2001"
   - tile: upcoming
+    name: Whole sentence
+    sizes: [3x3]
+    options:
+      style: sentence
+      people:
+        - "Ralf, 05.12.1986"
+        - "Grandma, 02.03.1938, 30.11.2024"
+        - "Anna, 24.12.2019"
+        - "Lena, 17.01.1992"
+  - tile: upcoming
     name: Remembrance only
     sizes: [1x1, 2x1]
     options:
